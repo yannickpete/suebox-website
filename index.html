@@ -411,7 +411,7 @@ body.notick .tick{display:none}
       <label>Telefon<input id="f_tel" name="tel" type="tel" autocomplete="tel"></label>
       <label class="full">Ihre Nachricht<textarea id="f_msg" name="msg" placeholder="Zum Beispiel: Wo könnte der Automat stehen, wie viele Besucher haben Sie?"></textarea></label>
       <button class="btn" type="submit" id="send">Anfrage senden</button>
-      <p class="note full">Ihre Angaben werden über den Formulardienst Formspree an uns übermittelt und nur zur Bearbeitung Ihrer Anfrage genutzt. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+      <p class="note full">Ihre Angaben werden über den Formulardienst Formward (Server in Schweden) an uns übermittelt und nur zur Bearbeitung Ihrer Anfrage genutzt. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
       <div class="ok" id="ok" role="status" aria-live="polite"></div>
     </form>
   </div>
@@ -508,17 +508,18 @@ const setTick=on=>{document.body.classList.toggle('notick',!on);tgl.setAttribute
 let tickOn=true;try{tickOn=localStorage.getItem('suebox-tick')!=='0'}catch(e){}
 setTick(tickOn);
 tgl.addEventListener('click',()=>setTick(tgl.getAttribute('aria-checked')!=='true'));
-// Formspree-Endpunkt, z. B. 'https://formspree.io/f/abcdwxyz'. Leer = noch nicht verbunden.
-const FORMSPREE='https://formspree.io/f/xzegjrrk';
+// Formward-Endpunkt (EU, Schweden). Leer = noch nicht verbunden.
+const ENDPOINT='https://forms.formward.eu/f/7d6357f1-a45e-424d-ba58-18635cb42819';
 const form=document.getElementById('form'),ok=document.getElementById('ok'),send=document.getElementById('send');
 function msg(t,err){ok.textContent=t;ok.style.background=err?'#ffd9e8':'#fff3c4';ok.style.display='block'}
 form.addEventListener('submit',async e=>{e.preventDefault();
   if(!form.reportValidity())return;
-  if(!FORMSPREE){msg('Das Formular ist noch nicht mit Formspree verbunden. Bitte schreiben Sie uns vorerst per E-Mail.',true);return}
+  if(!ENDPOINT){msg('Das Formular ist noch nicht verbunden. Bitte schreiben Sie uns vorerst per E-Mail.',true);return}
   send.disabled=true;send.textContent='Wird gesendet …';
   try{
-    const r=await fetch(FORMSPREE,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
-    if(!r.ok)throw new Error(r.status);
+    const r=await fetch(ENDPOINT,{method:'POST',body:new URLSearchParams(new FormData(form)),headers:{Accept:'application/json'}});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||j.ok===false)throw new Error(r.status);
     form.reset();msg('Danke! Ihre Anfrage ist bei uns angekommen. Wir melden uns so schnell wie möglich.');
   }catch(err){msg('Das hat leider nicht geklappt. Bitte versuchen Sie es noch einmal oder schreiben Sie uns direkt per E-Mail.',true)}
   finally{send.disabled=false;send.textContent='Anfrage senden'}
