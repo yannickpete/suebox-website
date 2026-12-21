@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:dark;
 --y:#FBC802;--p:#F8248D;--o:#FF8A00;
 --bg:light-dark(#ffffff,#1b0f22);--alt:light-dark(#fff6d6,#2a1631);--ink:light-dark(#22102a,#fbeef6);--mut:light-dark(#5b4a63,#cdb9d4);
 --card:light-dark(#ffffff,#2f1b37);--line:light-dark(#f1e3ea,#43294d);
@@ -161,6 +161,7 @@ header .btn{min-height:46px;padding:0 22px;font-size:15.5px;background:var(--p);
 @media(max-width:480px){.steps{grid-template-columns:1fr}}
 
 /* team */
+.team .btn.pri{background:var(--p);color:#fff}
 .team{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .team img{border-radius:26px;width:100%}
 @media(max-width:820px){.team{grid-template-columns:1fr}}
