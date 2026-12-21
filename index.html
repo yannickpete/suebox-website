@@ -29,11 +29,6 @@ section{padding:clamp(56px,8vw,104px) 0}
 .grad .btn:focus-visible{outline-color:#fff}
 
 
-/* ticker */
-.tick{background:light-dark(#fff,#1b0f22);color:var(--ink);border-bottom:1px solid var(--line);font-weight:700;font-size:14.5px;overflow:hidden;white-space:nowrap}
-.tick div{display:inline-block;padding:10px 0;animation:run 40s linear infinite}
-.tick span{margin:0 20px}.tick b{color:var(--y);font-weight:800}.tick i{font-style:normal;color:var(--p)}
-@keyframes run{to{transform:translateX(-50%)}}
 
 /* header */
 header{position:sticky;top:0;z-index:20;background:light-dark(#fff,#1b0f22);box-shadow:0 1px 0 var(--line)}
@@ -202,10 +197,6 @@ footer a.sm{display:inline-grid;place-items:center;width:40px;height:40px;border
 footer .cp{grid-column:1/-1;border-top:1px solid #3d2546;padding-top:18px;font-size:13.5px;color:#a991a8}
 @media(max-width:700px){footer .w{grid-template-columns:1fr}}
 .demo{font-size:13px;color:var(--mut);margin-top:14px}
-body.notick .tick{display:none}
-.tgl{position:fixed;left:16px;bottom:16px;z-index:30;min-height:44px;padding:0 18px;font-size:14.5px;background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 10px 30px rgba(60,0,30,.18)}
-.tgl:before{content:"";width:30px;height:18px;border-radius:999px;background:var(--line);box-shadow:inset 0 0 0 3px var(--line),inset -12px 0 0 3px #fff;transition:.2s}
-.tgl[aria-checked=true]:before{background:var(--p);box-shadow:inset 0 0 0 3px var(--p),inset 12px 0 0 3px #fff}
 .demo{font-size:13px;color:var(--mut);margin-top:14px}
 .lfig{position:relative;margin:0}
 .lfig .ki{position:absolute;left:12px;bottom:12px;background:rgba(34,16,42,.62);color:#fff;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;letter-spacing:.01em}
@@ -214,7 +205,6 @@ body.notick .tick{display:none}
 <body>
 
 
-<div class="tick" aria-hidden="true"><div id="tick"></div></div>
 <header>
   <div class="w">
     <a href="#top" aria-label="SüBOX Startseite"><img class="logo" src="img/logo-pink.webp" alt="SüBOX" width="1100" height="472"></a>
@@ -229,7 +219,6 @@ body.notick .tick{display:none}
   </div>
 </header>
 
-<button class="btn tgl" id="tgl" type="button" role="switch" aria-checked="true">Laufband</button>
 <main id="top">
 <section class="grad hero a">
   <div class="w">
@@ -499,15 +488,6 @@ const faqs=[
 ];
 document.getElementById('faqs').innerHTML=faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 
-
-const t=['Freie Fläche? Holen Sie sich die <b>SüBOX</b>','Auf nur <b>1 m²</b>','Befüllung &amp; Service übernehmen wir','Spielzeuge &amp; Trends aus Berlin','Feste oder umsatzbezogene Miete'];
-const one=t.map(x=>`<span>${x}</span><span><i>●</i></span>`).join('');
-document.getElementById('tick').innerHTML=one+one;
-const tgl=document.getElementById('tgl');
-const setTick=on=>{document.body.classList.toggle('notick',!on);tgl.setAttribute('aria-checked',on);try{localStorage.setItem('suebox-tick',on?'1':'0')}catch(e){}};
-let tickOn=true;try{tickOn=localStorage.getItem('suebox-tick')!=='0'}catch(e){}
-setTick(tickOn);
-tgl.addEventListener('click',()=>setTick(tgl.getAttribute('aria-checked')!=='true'));
 // Formward-Endpunkt (EU, Schweden). Leer = noch nicht verbunden.
 const ENDPOINT='https://forms.formward.eu/f/7d6357f1-a45e-424d-ba58-18635cb42819';
 const form=document.getElementById('form'),ok=document.getElementById('ok'),send=document.getElementById('send');
