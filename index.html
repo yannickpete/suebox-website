@@ -200,6 +200,9 @@ footer .cp{grid-column:1/-1;border-top:1px solid #3d2546;padding-top:18px;font-s
 .demo{font-size:13px;color:var(--mut);margin-top:14px}
 .lfig{position:relative;margin:0}
 .lfig .ki{position:absolute;left:12px;bottom:12px;background:rgba(34,16,42,.62);color:#fff;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;letter-spacing:.01em}
+.chk{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px;font-weight:700;font-size:17px}
+.chk li{display:flex;gap:10px;align-items:center}
+.chk li:before{content:"✓";display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--p);font-size:14px;font-weight:800;flex:none}
 </style>
 </head>
 <body>
@@ -230,7 +233,6 @@ footer .cp{grid-column:1/-1;border-top:1px solid #3d2546;padding-top:18px;font-s
         <a class="btn pri" href="#kontakt">Jetzt Standort anbieten</a>
         <a class="btn sec" href="#ablauf">So läuft's ab</a>
       </div>
-      <p class="note"><span>Kein Aufwand für Sie</span><span>Persönlich betreut</span><span>Aus Berlin</span></p>
     </div>
     <div class="fstage">
       <img class="photo" src="img/automat-front.jpg" alt="SüBOX im Einkaufszentrum: drei Fächerautomaten voller Spielzeug mit pinkem Bezahlterminal und leuchtendem SüBOX-Schild">
@@ -380,10 +382,7 @@ footer .cp{grid-column:1/-1;border-top:1px solid #3d2546;padding-top:18px;font-s
       <p class="kick">Interesse geweckt?</p>
       <h2>Holen Sie sich die SüBOX an Ihren Standort.</h2>
       <p style="font-size:19px;font-weight:600">Erzählen Sie uns kurz von Ihrer Fläche. Wir melden uns und prüfen gemeinsam, wie SüBOX bei Ihnen am besten wirkt.</p>
-      <div class="ppl">
-        <div><b>E-Mail</b><a class="em" data-m="info|solvend.de">info(at)solvend.de</a></div>
-        <div><b>Telefon</b><a href="tel:+493081451852">(030) 81451852</a></div>
-      </div>
+      <ul class="chk"><li>Kein Aufwand für Sie</li><li>Persönlich betreut</li><li>Aus Berlin</li></ul>
     </div>
     <form id="form" method="POST" novalidate>
       <input type="hidden" name="_subject" value="Neue Standortanfrage über suebox.de">
