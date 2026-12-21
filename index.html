@@ -206,6 +206,7 @@ footer .cp{grid-column:1/-1;border-top:1px solid #3d2546;padding-top:18px;font-s
 .chk{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px;font-weight:700;font-size:17px}
 .chk li{display:flex;gap:10px;align-items:center}
 .chk li:before{content:"✓";display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--p);font-size:14px;font-weight:800;flex:none}
+.req{color:var(--p);font-weight:800}
 </style>
 </head>
 <body>
@@ -390,7 +391,7 @@ footer .cp{grid-column:1/-1;border-top:1px solid #3d2546;padding-top:18px;font-s
     <form id="form" method="POST" novalidate>
       <input type="hidden" name="_subject" value="Neue Standortanfrage über suebox.de">
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-      <label>Name<input id="f_name" name="name" autocomplete="name" required></label>
+      <label><span>Name <b class="req" aria-hidden="true">*</b></span><input id="f_name" name="name" autocomplete="name" required></label>
       <label>Unternehmen / Standort<input id="f_firma" name="firma" autocomplete="organization"></label>
       <label>Art des Standorts
         <select id="f_typ" name="typ">
@@ -398,7 +399,7 @@ footer .cp{grid-column:1/-1;border-top:1px solid #3d2546;padding-top:18px;font-s
         </select>
       </label>
       <label>PLZ und Ort<input id="f_ort" name="ort" autocomplete="address-level2"></label>
-      <label>E-Mail<input id="f_mail" name="_replyto" type="email" autocomplete="email" required></label>
+      <label><span>E-Mail <b class="req" aria-hidden="true">*</b></span><input id="f_mail" name="_replyto" type="email" autocomplete="email" required></label>
       <label>Telefon<input id="f_tel" name="tel" type="tel" autocomplete="tel"></label>
       <label class="full">Ihre Nachricht<textarea id="f_msg" name="msg" placeholder="Zum Beispiel: Wo könnte der Automat stehen, wie viele Besucher haben Sie?"></textarea></label>
       <button class="btn" type="submit" id="send">Anfrage senden</button>
